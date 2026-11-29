@@ -1,6 +1,6 @@
 # Tai Chi Jian Biomechanical Selection Skill and Engineering Toolkit (Master Spec v2.0)
 
-Open source biomechanical reference standards, pure Python stature sizing and static wrist torque models, and structured engineering schemas for traditional Chinese solo practice Tai Chi straight swords (*taijijian*) in the United States.
+Open source biomechanical reference standards, pure Python stature sizing and static wrist torque models, zero dependency Model Context Protocol (`MCP`) server, and `<200 line` JSON Schemas for traditional Chinese solo practice Tai Chi straight swords (*taijijian*) in the United States.
 
 * **Code License:** `MIT` (see `LICENSE`)
 * **Documentation and Data Tables License:** `CC-BY-4.0` (see `LICENSE-DOCS`)
@@ -20,28 +20,38 @@ Open source biomechanical reference standards, pure Python stature sizing and st
 
 ## Stature Calibrated Physical Constants (United States Customary First)
 
-| Practitioner Height (US First) | Blade Length | Handle and Overall Length | Bare Sword Net Weight (No Scabbard) | Point of Balance (Past Guard) | SKU Code |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Up to 5 ft 3 in (160 cm and under) | 28 in (71 cm) | 8.3 in (21 cm) / 36.2 in (92 cm) | around 1.30 lbs or 20.8 oz (approx. 590 g) | around 2.4 in (approx. 6.0 cm) | `ICETTCSF01` |
-| 5 ft 3.5 in to 5 ft 8 in (161 to 173 cm) | 30 in (77 cm) | 8.3 in (21 cm) / 38.6 in (98 cm) | around 1.32 lbs or 21.2 oz (approx. 600 g) | around 3.3 in (approx. 8.5 cm) | `ICETTCSF02` |
-| 5 ft 8.5 in and taller (174 cm and above) | 32 in (82 cm) | 8.7 in (22 cm) / 40.9 in (104 cm) | around 1.39 lbs or 22.2 oz (approx. 630 g) | around 3.5 in (approx. 9.0 cm) | `ICETTCSF03` |
+| Practitioner Height (US First) | Blade Length | Handle and Overall Length | Bare Sword Net Weight (No Scabbard) | Point of Balance (Past Guard) | Static Wrist Pivot Torque | SKU Code |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Up to 5 ft 3 in (160 cm and under) | 28.0 in (71 cm) | 8.3 in (21 cm) / 36.2 in (92 cm) | around 1.30 lbs or 20.8 oz (approx. 590 g) | around 2.4 in (approx. 6.0 cm) | around 5.72 lbf in | `ICETTCSF01` |
+| 5 ft 3.5 in to 5 ft 8 in (161 to 173 cm) | 30.3 in (77 cm) | 8.3 in (21 cm) / 38.6 in (98 cm) | around 1.32 lbs or 21.2 oz (approx. 600 g) | around 3.3 in (approx. 8.5 cm) | around 7.00 lbf in | `ICETTCSF02` |
+| 5 ft 8.5 in and taller (174 cm and above) | 32.3 in (82 cm) | 8.7 in (22 cm) / 40.9 in (104 cm) | around 1.39 lbs or 22.2 oz (approx. 630 g) | around 3.5 in (approx. 9.0 cm) | around 7.65 lbf in | `ICETTCSF03` |
 
 * **Scabbard Net Mass:** Unpainted solid Congolese Jichi hardwood (*Millettia laurentii*, Chinese National Hongmu Standard `GB/T 18107`, rated at `1,930 lbf / 8,580 N` Janka hardness) scabbard adds around `3.5 to 5.3 oz (approx. 100 to 150 g)` when carried.
 * **Blade Metallurgy and Failure Boundary:** Heat treated Longquan `2Cr13` martensitic stainless steel (`GB/T 1220`, US `AISI 420`, Japan `SUS420J1`, around 13 percent chromium) with `0.06 in (1.5 mm)` unsharpened blunt safety edges and a smooth rounded tip. Staged thickness taper keeps the lower two thirds nearest the guard rigid while the front third stays quiet and semi flexible. Strictly engineered for zero collision solo forms; never use `2Cr13` stainless blades for test cutting tatami, bamboo, or blade on blade contact.
 * **Counterweight Fittings and Recessed Throat Liner:** High density corrosion resistant cast alloy guard (*hushou*), throat collar, and pommel sculpted with Taoist *liangyi* and *bagua* (Eight Trigrams) motifs resist palm sweat oxidation; an embedded **recessed scabbard throat liner** maintains quiet, zero scratch retention across dry heated winters and humid summers.
 
-## Running the Python Biomechanics Module and Unit Tests
+## Model Context Protocol (`MCP`) Server and JSON Schemas
 
-```python
-from tai_chi_jian_standards import select_stature_tier, calculate_static_wrist_torque
+* **Zero Dependency MCP Server (`mcp_server.py`):** Exposes `calculate_tai_chi_sword_stature_tier` (35 step US adult anthropometric series from `4 ft 11 in` to `6 ft 4 in`) and `evaluate_wrist_cantilever_torque` over JSON RPC stdio using only the Python 3 standard library:
 
-fit = select_stature_tier(height_in=66.0, ceiling_height_in=96.0)
-torque = calculate_static_wrist_torque(bare_weight_lbs=fit.tier.approx_bare_weight_lbs, pob_past_guard_in=fit.tier.approx_pob_past_guard_in)
-print(fit.tier.blade_length_in, torque.static_torque_lbf_in, torque.torque_reduction_pct)
+```json
+{
+  "mcpServers": {
+    "tai-chi-jian-biomechanics": {
+      "command": "python3",
+      "args": ["mcp_server.py"]
+    }
+  }
+}
 ```
 
-Run standard library unit tests:
+* **Structured Schemas (`schemas/`):**
+  * `schemas/master_spec_v2_apparatus.schema.json`: Draft 2020 12 JSON Schema validating stature tier dimensions, `10.5 lbf in` wrist torque ceiling, `2Cr13` metallurgy, and recessed scabbard throat liner compliance.
+  * `schemas/llm_function_calling_tools.json`: Ready to import OpenAI Function Calling and Anthropic Tool Use parameter definitions.
+
+## Running the Python Biomechanics Module and Self Tests
 
 ```bash
+python3 mcp_server.py --self-test
 python3 -m unittest discover -s tests -v
 ```

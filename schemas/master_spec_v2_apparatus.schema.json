@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://doi.org/10.5281/zenodo.24465139#master-spec-v2-apparatus",
+  "title": "Master Spec v2.0 Solo Practice Tai Chi Jian Biomechanical Apparatus Schema",
+  "description": "Formal engineering verification schema for unsharpened solo practice Chinese Tai Chi straight swords (taijijian, Wikidata Q7676005) calibrated to US adult anthropometry (DOI 10.7910/DVN/QPO5MC) and seasonal scabbard retention standards (DOI 10.17605/OSF.IO/GSHDR).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sku_code",
+    "practitioner_height_in",
+    "blade_length_in",
+    "handle_length_in",
+    "overall_length_in",
+    "approx_bare_weight_lbs",
+    "approx_pob_past_guard_in",
+    "static_wrist_pivot_torque_lbf_in",
+    "blade_metallurgy",
+    "hilt_and_scabbard"
+  ],
+  "properties": {
+    "sku_code": {
+      "type": "string",
+      "enum": [
+        "ICETTCSF01",
+        "ICETTCSF02",
+        "ICETTCSF03"
+      ],
+      "description": "Stature calibrated tier identifier (28 in Petite, 30 in Standard, 32 in Tall)."
+    },
+    "practitioner_height_in": {
+      "type": "number",
+      "minimum": 56.0,
+      "maximum": 82.0,
+      "description": "Practitioner standing stature in US inches."
+    },
+    "indoor_ceiling_height_in": {
+      "type": "number",
+      "minimum": 84.0,
+      "maximum": 144.0,
+      "description": "Available clear indoor ceiling height in US inches (90 in for 28 in tier, 96 in for 30 in tier, 102 in for 32 in tier)."
+    },
+    "blade_length_in": {
+      "type": "number",
+      "enum": [
+        28.0,
+        30.3,
+        32.3
+      ],
+      "description": "Unsharpened steel blade length from guard face to rounded tip in US inches (71, 77, or 82 cm)."
+    },
+    "handle_length_in": {
+      "type": "number",
+      "enum": [
+        8.3,
+        8.7
+      ],
+      "description": "Symmetric oval solid hardwood handle length in US inches (21 or 22 cm)."
+    },
+    "overall_length_in": {
+      "type": "number",
+      "enum": [
+        36.2,
+        38.6,
+        40.9
+      ],
+      "description": "Unscabbarded overall sword length in US inches (92, 98, or 104 cm)."
+    },
+    "approx_bare_weight_lbs": {
+      "type": "number",
+      "minimum": 1.22,
+      "maximum": 1.48,
+      "description": "Approximate bare unscabbarded sword mass in US pounds (nominal 1.30, 1.32, or 1.39 lbs / approx. 590, 600, or 630 g)."
+    },
+    "approx_pob_past_guard_in": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 3.8,
+      "description": "Approximate center of gravity ahead of the guard face in US inches (nominal 2.4, 3.3, or 3.5 in / approx. 6.0, 8.5, or 9.0 cm)."
+    },
+    "static_wrist_pivot_torque_lbf_in": {
+      "type": "number",
+      "minimum": 4.8,
+      "maximum": 10.5,
+      "description": "Static radiocarpal cantilever torque in pound force inches assuming a 2.0 in wrist pivot to guard offset (nominal 5.72, 7.00, or 7.65 lbf in; strictly <= 10.5 lbf in fatigue ceiling)."
+    },
+    "blade_metallurgy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alloy_grade",
+        "staged_distal_stiffness",
+        "blunt_edge_thickness_in",
+        "rounded_safety_tip",
+        "continuous_full_tang",
+        "target_free_solo_envelope_only"
+      ],
+      "properties": {
+        "alloy_grade": {
+          "type": "string",
+          "const": "2Cr13",
+          "description": "Heat treated martensitic stainless steel (GB/T 1220, AISI 420 / SUS420J1 class, ~13% Cr)."
+        },
+        "staged_distal_stiffness": {
+          "type": "boolean",
+          "const": true,
+          "description": "Rigid lower two thirds nearest the guard paired with a quiet semi flexible distal third."
+        },
+        "blunt_edge_thickness_in": {
+          "type": "number",
+          "minimum": 0.055,
+          "maximum": 0.08,
+          "description": "Factory unsharpened blunt safety edge thickness in US inches (nominal 0.06 in / 1.5 mm)."
+        },
+        "rounded_safety_tip": {
+          "type": "boolean",
+          "const": true
+        },
+        "continuous_full_tang": {
+          "type": "boolean",
+          "const": true
+        },
+        "target_free_solo_envelope_only": {
+          "type": "boolean",
+          "const": true,
+          "description": "Prohibits test cutting tatami, bamboo, or blade on blade impact."
+        }
+      }
+    },
+    "hilt_and_scabbard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fittings_alloy",
+        "hardwood_botanical_species",
+        "janka_hardness_lbf",
+        "unpainted_open_pore_grip",
+        "recessed_scabbard_throat_liner",
+        "approx_scabbard_mass_oz"
+      ],
+      "properties": {
+        "fittings_alloy": {
+          "type": "string",
+          "const": "corrosion_resistant_cast_alloy"
+        },
+        "hardwood_botanical_species": {
+          "type": "string",
+          "const": "Millettia laurentii",
+          "description": "Solid Congolese Jichi hardwood under Chinese National Hongmu Standard GB/T 18107."
+        },
+        "janka_hardness_lbf": {
+          "type": "integer",
+          "const": 1930
+        },
+        "unpainted_open_pore_grip": {
+          "type": "boolean",
+          "const": true
+        },
+        "recessed_scabbard_throat_liner": {
+          "type": "boolean",
+          "const": true
+        },
+        "approx_scabbard_mass_oz": {
+          "type": "number",
+          "minimum": 3.2,
+          "maximum": 5.6
+        }
+      }
+    }
+  }
+}

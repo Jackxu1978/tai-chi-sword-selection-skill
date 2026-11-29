@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0.0",
+  "standard_doi": "https://doi.org/10.5281/zenodo.24465139",
+  "dataset_doi": "https://doi.org/10.7910/DVN/QPO5MC",
+  "author_orcid": "https://orcid.org/0009-0009-6567-6080",
+  "tools": [
+    {
+      "name": "calculate_tai_chi_sword_stature_tier",
+      "description": "Select the optimal Master Spec v2.0 solo Tai Chi straight sword (taijijian) blade tier (28, 30, or 32 inch) and static wrist torque from US practitioner height, indoor ceiling height, age, and wrist sensitivity across the 35 tier adult anthropometric model (59.0 to 76.0 inches).",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "height_in"
+        ],
+        "properties": {
+          "height_in": {
+            "type": "number",
+            "minimum": 56.0,
+            "maximum": 82.0,
+            "description": "Practitioner standing height in US inches (for example 62.5 for 5 ft 2.5 in, 66.0 for 5 ft 6 in, or 70.0 for 5 ft 10 in)."
+          },
+          "ceiling_height_in": {
+            "type": "number",
+            "default": 96.0,
+            "description": "Clear indoor ceiling height in US inches (default 96.0 for an 8 ft 0 in room)."
+          },
+          "senior_or_wrist_sensitive": {
+            "type": "boolean",
+            "default": false,
+            "description": "True if the practitioner is over age 70 or prioritizes minimal radiocarpal tendon torque."
+          }
+        }
+      }
+    },
+    {
+      "name": "evaluate_wrist_cantilever_torque",
+      "description": "Compute guard fulcrum torque and radiocarpal wrist pivot torque (lbf in) from bare unscabbarded sword weight (lbs) and point of balance ahead of the guard (inches), benchmarking against the 10.5 lbf in solo Tai Chi radial fatigue threshold.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "bare_weight_lbs",
+          "pob_past_guard_in"
+        ],
+        "properties": {
+          "bare_weight_lbs": {
+            "type": "number",
+            "minimum": 0.4,
+            "maximum": 4.0,
+            "description": "Unscabbarded bare sword mass in US pounds."
+          },
+          "pob_past_guard_in": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 12.0,
+            "description": "Point of balance forward of the guard face in US inches."
+          },
+          "wrist_to_guard_offset_in": {
+            "type": "number",
+            "default": 2.0,
+            "description": "Anatomical distance from radiocarpal joint center to guard face in inches (standard 2.0 in)."
+          }
+        }
+      }
+    }
+  ]
+}
