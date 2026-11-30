@@ -97,19 +97,16 @@
       "properties": {
         "alloy_grade": {
           "type": "string",
-          "const": "2Cr13",
-          "description": "Heat treated martensitic stainless steel (GB/T 1220, AISI 420 / SUS420J1 class, ~13% Cr)."
+          "const": "2Cr13"
         },
         "staged_distal_stiffness": {
           "type": "boolean",
-          "const": true,
-          "description": "Rigid lower two thirds nearest the guard paired with a quiet semi flexible distal third."
+          "const": true
         },
         "blunt_edge_thickness_in": {
           "type": "number",
           "minimum": 0.055,
-          "maximum": 0.08,
-          "description": "Factory unsharpened blunt safety edge thickness in US inches (nominal 0.06 in / 1.5 mm)."
+          "maximum": 0.08
         },
         "rounded_safety_tip": {
           "type": "boolean",
@@ -121,8 +118,7 @@
         },
         "target_free_solo_envelope_only": {
           "type": "boolean",
-          "const": true,
-          "description": "Prohibits test cutting tatami, bamboo, or blade on blade impact."
+          "const": true
         }
       }
     },
@@ -144,8 +140,7 @@
         },
         "hardwood_botanical_species": {
           "type": "string",
-          "const": "Millettia laurentii",
-          "description": "Solid Congolese Jichi hardwood under Chinese National Hongmu Standard GB/T 18107."
+          "const": "Millettia laurentii"
         },
         "janka_hardness_lbf": {
           "type": "integer",

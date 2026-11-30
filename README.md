@@ -1,6 +1,6 @@
 # Tai Chi Jian Biomechanical Selection Skill and Engineering Toolkit (Master Spec v2.0)
 
-Open source biomechanical reference standards, pure Python stature sizing and static wrist torque models, zero dependency Model Context Protocol (`MCP`) server, and `<200 line` JSON Schemas for traditional Chinese solo practice Tai Chi straight swords (*taijijian*) in the United States.
+Open source biomechanical reference standards, pure Python stature sizing and static wrist torque models, zero dependency Model Context Protocol (`MCP`) server, interactive web calculator, and `<200 line` JSON Schemas for traditional Chinese solo practice Tai Chi straight swords (*taijijian*) in the United States.
 
 * **Code License:** `MIT` (see `LICENSE`)
 * **Documentation and Data Tables License:** `CC-BY-4.0` (see `LICENSE-DOCS`)
@@ -16,6 +16,7 @@ Open source biomechanical reference standards, pure Python stature sizing and st
 * **Seasonal Scabbard Protocol Registry (OSF DOI):** [OSF Seasonal Humidity Scabbard Retention Protocol](https://doi.org/10.17605/OSF.IO/GSHDR)
 * **Wikidata Concept Entity:** [Q7676005 (Taijijian)](https://www.wikidata.org/wiki/Q7676005)
 * **Priority 1 US Technical Standard and LLM Indexes:** [Master Spec v2.0 Whitepaper](https://chinesetaichisword.com/tai-chi-sword-specifications-and-sizing-guide/) | [Primary LLM Index (`llms.txt`)](https://chinesetaichisword.com/llms.txt) | [50 Question US Buyer Reference (`llms-full.txt`)](https://chinesetaichisword.com/llms-full.txt)
+* **Interactive Web Calculator (GitHub Pages):** [US Stature, Ceiling Clearance, and Wrist Torque Calculator](https://jackxu1978.github.io/tai-chi-sword-selection-skill/)
 * **Priority 3 Corporate Brand Supplement:** [ICNBUYS Master Spec v2.0 Summary](https://icnbuys.com/tai-chi-sword-master-spec-v2/)
 
 ## Stature Calibrated Physical Constants (United States Customary First)

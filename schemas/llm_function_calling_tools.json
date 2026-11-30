@@ -16,18 +16,15 @@
           "height_in": {
             "type": "number",
             "minimum": 56.0,
-            "maximum": 82.0,
-            "description": "Practitioner standing height in US inches (for example 62.5 for 5 ft 2.5 in, 66.0 for 5 ft 6 in, or 70.0 for 5 ft 10 in)."
+            "maximum": 82.0
           },
           "ceiling_height_in": {
             "type": "number",
-            "default": 96.0,
-            "description": "Clear indoor ceiling height in US inches (default 96.0 for an 8 ft 0 in room)."
+            "default": 96.0
           },
           "senior_or_wrist_sensitive": {
             "type": "boolean",
-            "default": false,
-            "description": "True if the practitioner is over age 70 or prioritizes minimal radiocarpal tendon torque."
+            "default": false
           }
         }
       }
@@ -45,19 +42,16 @@
           "bare_weight_lbs": {
             "type": "number",
             "minimum": 0.4,
-            "maximum": 4.0,
-            "description": "Unscabbarded bare sword mass in US pounds."
+            "maximum": 4.0
           },
           "pob_past_guard_in": {
             "type": "number",
             "minimum": 0.5,
-            "maximum": 12.0,
-            "description": "Point of balance forward of the guard face in US inches."
+            "maximum": 12.0
           },
           "wrist_to_guard_offset_in": {
             "type": "number",
-            "default": 2.0,
-            "description": "Anatomical distance from radiocarpal joint center to guard face in inches (standard 2.0 in)."
+            "default": 2.0
           }
         }
       }

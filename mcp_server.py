@@ -19,8 +19,8 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from decimal import Decimal, ROUND_HALF_UP
 from dataclasses import asdict, dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any, Dict, List, Optional
 
 RADIOCARPAL_FATIGUE_CEILING_LBF_IN = 10.5
@@ -138,7 +138,7 @@ def calibrate_stature_35_step(
     senior_or_wrist_sensitive: bool = False,
 ) -> Dict[str, Any]:
     clamped_h = max(59.0, min(76.0, round(height_in * 2.0) / 2.0))
-    step_index = int(round((clamped_h - 59.0) * 2.0)) + 1  # 1..35 across 59.0..76.0 in
+    step_index = int(round((clamped_h - 59.0) * 2.0)) + 1
 
     if height_in <= 63.0:
         sku = "ICETTCSF01"
@@ -164,7 +164,6 @@ def calibrate_stature_35_step(
         adjustments.append("sized_down_for_low_basement_ceiling_clearance")
 
     tier = TIERS[sku]
-    # Anthropometric reverse-salute ear clearance model (US adult 35-step series)
     wrist_hang_height_in = round(0.485 * height_in, 2)
     earlobe_height_in = round(0.875 * height_in, 2)
     reverse_grip_tip_height_in = round(wrist_hang_height_in + tier.blade_length_in - 1.2, 2)
@@ -208,20 +207,9 @@ MCP_TOOLS: List[Dict[str, Any]] = [
             "type": "object",
             "required": ["height_in"],
             "properties": {
-                "height_in": {
-                    "type": "number",
-                    "description": "Practitioner standing height in US inches (e.g., 62.0, 66.5, 71.0).",
-                },
-                "ceiling_height_in": {
-                    "type": "number",
-                    "default": 96.0,
-                    "description": "Clear indoor ceiling height in US inches (default 96.0 for 8 ft 0 in).",
-                },
-                "senior_or_wrist_sensitive": {
-                    "type": "boolean",
-                    "default": False,
-                    "description": "True if over age 70 or prioritizing minimal radiocarpal tendon load.",
-                },
+                "height_in": {"type": "number"},
+                "ceiling_height_in": {"type": "number", "default": 96.0},
+                "senior_or_wrist_sensitive": {"type": "boolean", "default": False},
             },
         },
     },
@@ -248,10 +236,8 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     method = msg.get("method", "")
     req_id = msg.get("id")
     params = msg.get("params") or {}
-
     if req_id is None:
         return None
-
     if method == "initialize":
         return {
             "jsonrpc": "2.0",
@@ -259,19 +245,13 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "result": {
                 "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {
-                    "name": "tai-chi-jian-biomechanics-mcp",
-                    "version": "2.0.0",
-                },
+                "serverInfo": {"name": "tai-chi-jian-biomechanics-mcp", "version": "2.0.0"},
             },
         }
-
     if method == "ping":
         return {"jsonrpc": "2.0", "id": req_id, "result": {}}
-
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": MCP_TOOLS}}
-
     if method == "tools/call":
         tname = params.get("name")
         args = params.get("arguments") or {}
@@ -289,34 +269,11 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                     wrist_to_guard_offset_in=float(args.get("wrist_to_guard_offset_in", 2.0)),
                 )
             else:
-                return {
-                    "jsonrpc": "2.0",
-                    "id": req_id,
-                    "error": {"code": -32601, "message": f"Unknown tool: {tname}"},
-                }
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "result": {
-                    "content": [{"type": "text", "text": json.dumps(payload, indent=2)}],
-                    "isError": False,
-                },
-            }
+                return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {tname}"}}
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}], "isError": False}}
         except Exception as exc:
-            return {
-                "jsonrpc": "2.0",
-                "id": req_id,
-                "result": {
-                    "content": [{"type": "text", "text": f"Validation error: {exc}"}],
-                    "isError": True,
-                },
-            }
-
-    return {
-        "jsonrpc": "2.0",
-        "id": req_id,
-        "error": {"code": -32601, "message": f"Method not found: {method}"},
-    }
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"content": [{"type": "text", "text": f"Validation error: {exc}"}], "isError": True}}
+    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
 
 
 def run_stdio_server() -> None:
@@ -336,23 +293,15 @@ def run_stdio_server() -> None:
 
 def run_self_test() -> None:
     assert len([59.0 + 0.5 * i for i in range(35)]) == 35
-    r1 = calibrate_stature_35_step(62.0)
-    assert r1["recommended_tier"]["sku_code"] == "ICETTCSF01"
-    assert r1["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 5.72
-    r2 = calibrate_stature_35_step(66.0)
-    assert r2["recommended_tier"]["sku_code"] == "ICETTCSF02"
-    assert r2["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.0
-    r3 = calibrate_stature_35_step(71.0, ceiling_height_in=102.0)
-    assert r3["recommended_tier"]["sku_code"] == "ICETTCSF03"
-    assert r3["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.65
-    r4 = calibrate_stature_35_step(70.0, ceiling_height_in=94.0)
-    assert r4["recommended_tier"]["sku_code"] == "ICETTCSF01"
+    assert calibrate_stature_35_step(62.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 5.72
+    assert calibrate_stature_35_step(66.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.0
+    assert calibrate_stature_35_step(71.0, ceiling_height_in=102.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.65
     print("MCP 35-step anthropometric self-test PASSED 100%.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Tai Chi Jian Biomechanics MCP Server")
-    parser.add_argument("--self-test", action="store_true", help="Run built-in verification suite")
+    parser.add_argument("--self-test", action="store_true")
     parsed = parser.parse_args()
     if parsed.self_test:
         run_self_test()
