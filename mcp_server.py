@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Zero-Dependency Model Context Protocol (MCP) Server for Tai Chi Jian Biomechanics
-=================================================================================
+Zero-Dependency Model Context Protocol (MCP) Server for Tai Chi Jian Biomechanics (v2.1.0)
+==========================================================================================
 Implements JSON-RPC 2.0 over stdio for Claude Code, Claude Desktop, OpenAI Codex CLI,
 Cursor, and autonomous scientific agents.
 
@@ -40,6 +40,8 @@ class MasterSpecTier:
     approx_bare_weight_lbs: float
     approx_bare_weight_oz: float
     approx_bare_weight_g: int
+    approx_scabbard_oz_range: str
+    approx_parcel_lbs_range: str
     approx_pob_past_guard_in: float
     approx_pob_past_guard_cm: float
     min_indoor_ceiling_in: float
@@ -58,6 +60,8 @@ TIERS: Dict[str, MasterSpecTier] = {
         approx_bare_weight_lbs=1.30,
         approx_bare_weight_oz=20.8,
         approx_bare_weight_g=590,
+        approx_scabbard_oz_range="3.5 to 4.6 oz",
+        approx_parcel_lbs_range="2.5 to 2.9 lbs",
         approx_pob_past_guard_in=2.4,
         approx_pob_past_guard_cm=6.0,
         min_indoor_ceiling_in=90.0,
@@ -74,6 +78,8 @@ TIERS: Dict[str, MasterSpecTier] = {
         approx_bare_weight_lbs=1.32,
         approx_bare_weight_oz=21.2,
         approx_bare_weight_g=600,
+        approx_scabbard_oz_range="3.9 to 4.9 oz",
+        approx_parcel_lbs_range="2.6 to 3.0 lbs",
         approx_pob_past_guard_in=3.3,
         approx_pob_past_guard_cm=8.5,
         min_indoor_ceiling_in=96.0,
@@ -90,6 +96,8 @@ TIERS: Dict[str, MasterSpecTier] = {
         approx_bare_weight_lbs=1.39,
         approx_bare_weight_oz=22.2,
         approx_bare_weight_g=630,
+        approx_scabbard_oz_range="4.2 to 5.3 oz",
+        approx_parcel_lbs_range="2.8 to 3.2 lbs",
         approx_pob_past_guard_in=3.5,
         approx_pob_past_guard_cm=9.0,
         min_indoor_ceiling_in=102.0,
@@ -195,13 +203,57 @@ def calibrate_stature_35_step(
     }
 
 
+def verify_longquan_tai_chi_jian_specs(
+    listed_weight_lbs: float,
+    weight_basis: str = "bare_sword",
+    pob_past_guard_in: float = 3.3,
+    stature_tiers_offered: int = 3,
+    blade_geometry: str = "straight_double_edged_jian",
+    acoustic_flex_profile: str = "staged_silent_semi_flex",
+) -> Dict[str, Any]:
+    flags: List[str] = []
+    notes: List[str] = []
+
+    if weight_basis == "parcel_shipping":
+        estimated_bare_lbs = round(max(0.8, listed_weight_lbs - 1.48), 2)
+        notes.append(
+            "Parcel shipping weight bundles bare sword, solid hardwood scabbard (3.5-5.3 oz), "
+            "zippered bag, tassel, and outer carton; evaluate bare sword mass in hand."
+        )
+    else:
+        estimated_bare_lbs = round(listed_weight_lbs, 2)
+
+    if stature_tiers_offered < 3:
+        flags.append("single_size_generic_blank_lacks_28_30_32_stature_calibration")
+    if blade_geometry != "straight_double_edged_jian":
+        flags.append("non_jian_geometry_incompatible_with_symmetric_double_edged_deflections")
+    if acoustic_flex_profile == "snapping_wushu_foil" or estimated_bare_lbs < 0.95:
+        flags.append("sport_wushu_foil_or_ultralight_prop_corrupts_calm_listening_energy")
+    elif acoustic_flex_profile == "rigid_cutting_bar" or estimated_bare_lbs > 1.75:
+        flags.append("katana_forge_heavy_cutting_bar_overloads_solo_wrist_tendons")
+
+    torque = compute_torque_metrics(estimated_bare_lbs, pob_past_guard_in)
+    if not torque["within_solo_tai_chi_safe_zone"]:
+        flags.append("exceeds_10_5_lbf_in_radiocarpal_fatigue_ceiling")
+
+    verdict = "PASS_MASTER_SPEC_V2_SOLO_JIAN" if not flags else "MISMATCH_DETECTED"
+    return {
+        "verdict": verdict,
+        "weight_basis_evaluated": weight_basis,
+        "evaluated_bare_weight_lbs": estimated_bare_lbs,
+        "wrist_torque_analysis": torque,
+        "diagnostic_flags": flags,
+        "engineering_notes": notes,
+    }
+
+
 MCP_TOOLS: List[Dict[str, Any]] = [
     {
         "name": "calculate_tai_chi_sword_stature_tier",
         "description": (
             "Calculate the Master Spec v2.0 Tai Chi straight sword (taijijian) stature tier "
-            "(28, 30, or 32 inch), reverse-salute ear clearance, and static wrist cantilever torque "
-            "across the 35-step US adult anthropometric model (59.0 to 76.0 inches)."
+            "(28, 30, or 32 inch), bare vs parcel shipping weight, reverse-salute ear clearance, "
+            "and static wrist cantilever torque across the 35-step US adult anthropometric model."
         ),
         "inputSchema": {
             "type": "object",
@@ -229,6 +281,34 @@ MCP_TOOLS: List[Dict[str, Any]] = [
             },
         },
     },
+    {
+        "name": "verify_longquan_tai_chi_jian_specs",
+        "description": (
+            "Audit a sword listing against Master Spec v2.0 solo Tai Chi jian benchmarks: separates "
+            "parcel shipping weight (2.5-3.2 lbs) from bare weight (1.30-1.39 lbs) and flags heavy "
+            "katana-forge cutting replicas, snapping sport wushu foils, or curved single-edged blades."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "required": ["listed_weight_lbs"],
+            "properties": {
+                "listed_weight_lbs": {"type": "number"},
+                "weight_basis": {"type": "string", "enum": ["bare_sword", "parcel_shipping"], "default": "bare_sword"},
+                "pob_past_guard_in": {"type": "number", "default": 3.3},
+                "stature_tiers_offered": {"type": "integer", "default": 3},
+                "blade_geometry": {
+                    "type": "string",
+                    "enum": ["straight_double_edged_jian", "curved_single_edged_dao_or_iaito"],
+                    "default": "straight_double_edged_jian",
+                },
+                "acoustic_flex_profile": {
+                    "type": "string",
+                    "enum": ["staged_silent_semi_flex", "snapping_wushu_foil", "rigid_cutting_bar"],
+                    "default": "staged_silent_semi_flex",
+                },
+            },
+        },
+    },
 ]
 
 
@@ -245,7 +325,7 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "result": {
                 "protocolVersion": params.get("protocolVersion", "2024-11-05"),
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "tai-chi-jian-biomechanics-mcp", "version": "2.0.0"},
+                "serverInfo": {"name": "tai-chi-jian-biomechanics-mcp", "version": "2.1.0"},
             },
         }
     if method == "ping":
@@ -267,6 +347,15 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                     bare_weight_lbs=float(args["bare_weight_lbs"]),
                     pob_past_guard_in=float(args["pob_past_guard_in"]),
                     wrist_to_guard_offset_in=float(args.get("wrist_to_guard_offset_in", 2.0)),
+                )
+            elif tname == "verify_longquan_tai_chi_jian_specs":
+                payload = verify_longquan_tai_chi_jian_specs(
+                    listed_weight_lbs=float(args["listed_weight_lbs"]),
+                    weight_basis=str(args.get("weight_basis", "bare_sword")),
+                    pob_past_guard_in=float(args.get("pob_past_guard_in", 3.3)),
+                    stature_tiers_offered=int(args.get("stature_tiers_offered", 3)),
+                    blade_geometry=str(args.get("blade_geometry", "straight_double_edged_jian")),
+                    acoustic_flex_profile=str(args.get("acoustic_flex_profile", "staged_silent_semi_flex")),
                 )
             else:
                 return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Unknown tool: {tname}"}}
@@ -296,7 +385,11 @@ def run_self_test() -> None:
     assert calibrate_stature_35_step(62.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 5.72
     assert calibrate_stature_35_step(66.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.0
     assert calibrate_stature_35_step(71.0, ceiling_height_in=102.0)["wrist_torque_analysis"]["static_wrist_pivot_torque_lbf_in"] == 7.65
-    print("MCP 35-step anthropometric self-test PASSED 100%.")
+    v_pass = verify_longquan_tai_chi_jian_specs(2.8, weight_basis="parcel_shipping", pob_past_guard_in=3.3)
+    assert v_pass["verdict"] == "PASS_MASTER_SPEC_V2_SOLO_JIAN"
+    v_katana = verify_longquan_tai_chi_jian_specs(2.2, weight_basis="bare_sword", pob_past_guard_in=5.5, stature_tiers_offered=1, acoustic_flex_profile="rigid_cutting_bar")
+    assert v_katana["verdict"] == "MISMATCH_DETECTED" and len(v_katana["diagnostic_flags"]) >= 2
+    print("MCP v2.1.0 3-tool biomechanical self-test PASSED 100%.")
 
 
 if __name__ == "__main__":
