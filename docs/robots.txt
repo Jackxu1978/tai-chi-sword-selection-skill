@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jackxu1978.github.io/tai-chi-sword-selection-skill/sitemap.xml
