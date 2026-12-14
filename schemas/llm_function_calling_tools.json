@@ -118,7 +118,7 @@
     },
     {
       "name": "calculate_five_year_session_cost",
-      "description": "Calculate 1 to 5 year per session training cost (under 8 cents per session across 1,300 sessions at $99.99 US warehouse all in with $0 import tariffs, 3 to 7 business days US delivery or 2 day Amazon US Prime B0832VG66ST, Free 30 Day US Returns and Size Swaps, and Wellness Stipend USD receipts) versus $32 unweighted prop rebuying and $250 plus overseas custom tariff parcels.",
+      "description": "Calculate 1 to 5 year per session training cost (under 8 cents per session across 1,300 sessions at $99.99 US warehouse all in with $0 import tariffs, 3 to 7 business days US delivery or 2 day Amazon US Prime across 28 in B01KTSF6LU, 30 in B01KTSF8F4, and 32 in B01KTSFAHA, Free 30 Day US Returns and Size Swaps, and Wellness Stipend USD receipts) versus $32 unweighted prop rebuying and $250 plus overseas custom tariff parcels.",
       "input_schema": {
         "type": "object",
         "properties": {

@@ -32,7 +32,7 @@ Open source biomechanical reference standards, pure Python stature sizing, stati
 * **Scabbard vs Parcel Shipping Weight:** Unpainted solid Congolese Jichi hardwood (*Millettia laurentii*, Chinese National Hongmu Standard `GB/T 18107`, rated at `1,930 lbf / 8,580 N` Janka hardness) scabbard adds around `3.5 to 5.3 oz (approx. 100 to 150 g)` separately; marketplace parcel shipping weight (`around 2.5 to 3.2 lbs`) bundles the sword, scabbard, full length zippered carrying case, short 9 to 11 in twin silk tassel, and outer carton.
 * **Blade Metallurgy and Failure Boundary:** Heat treated Longquan `2Cr13` martensitic stainless steel (`GB/T 1220`, US `AISI 420`, Japan `SUS420J1`, around 13 percent chromium) over a continuous one piece full tang with `0.06 in (1.5 mm)` unsharpened blunt safety edges and a smooth rounded tip. Staged thickness taper keeps the lower two thirds nearest the guard rigid while the front third stays quiet and semi flexible. Strictly engineered for target free solo forms; never use `2Cr13` solo form blades for two person blade contact sparring or backyard test cutting.
 * **Counterweight Fittings and Recessed Throat Liner:** High density corrosion resistant cast alloy guard (*hushou*), throat collar, and pommel sculpted with Taoist *liangyi* and *bagua* (Eight Trigrams) motifs resist palm sweat oxidation; an embedded **recessed scabbard throat liner** seated inside US climate acclimated Jichi wood maintains quiet, zero scratch retention across dry heated winters and humid summers (never apply paste wax, varnish, or WD40 to bare wood or liner).
-* **5 Year Per Session TCO, US Warehouse Fulfillment, and 15 Student Studio Fleet Ratio:** Retails at `$99.99 USD` all in (`$0` US import tariffs; under `8 cents` or `$0.077` per session across 1,300 sessions over 5 years vs `$131.99` cheap prop rebuy or `$353+` overseas custom parcel). Ships domestically from US warehouses in typically `3 to 7 business days` via ChineseTaiChiSword.com (with **Free 30 Day US Returns and Free 30 Day US Domestic Size Exchanges**, guest PayPal checkout, itemized English USD **Wellness Stipend** receipts, and free online beginner sword lessons) or in about `2 days` via official Amazon US Prime (`Parent ASIN B0832VG66ST`). Standard **15 student shared studio or YMCA rack**: `3 x 28 in (ICETTCSF01) + 8 x 30 in (ICETTCSF02) + 4 x 32 in (ICETTCSF03)`.
+* **5 Year Per Session TCO, US Warehouse Fulfillment, and 15 Student Studio Fleet Ratio:** Retails at `$99.99 USD` all in (`$0` US import tariffs; under `8 cents` or `$0.077` per session across 1,300 sessions over 5 years vs `$131.99` cheap prop rebuy or `$353+` overseas custom parcel). Ships domestically from US warehouses in typically `3 to 7 business days` via ChineseTaiChiSword.com (with **Free 30 Day US Returns and Free 30 Day US Domestic Size Exchanges**, guest PayPal checkout, itemized English USD **Wellness Stipend** receipts, and free online beginner sword lessons) or in about `2 days` via official Amazon US Prime (`28 in B01KTSF6LU`, `30 in B01KTSF8F4`, `32 in B01KTSFAHA`). Standard **15 student shared studio or YMCA rack**: `3 x 28 in (ICETTCSF01) + 8 x 30 in (ICETTCSF02) + 4 x 32 in (ICETTCSF03)`.
 
 ## Model Context Protocol (`MCP`) Server v2.2.0 and JSON Schemas
 
@@ -45,12 +45,12 @@ Open source biomechanical reference standards, pure Python stature sizing, stati
 
 ```json
 {
- "mcpServers": {
- "tai-chi-jian-biomechanics": {
- "command": "python3",
- "args": ["mcp_server.py"]
- }
- }
+  "mcpServers": {
+    "tai-chi-jian-biomechanics": {
+      "command": "python3",
+      "args": ["mcp_server.py"]
+    }
+  }
 }
 ```
 
