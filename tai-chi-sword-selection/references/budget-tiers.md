@@ -11,7 +11,7 @@
 
 ## 2. Avoiding Marketplace Reseller Markups and Cheap Tang Traps
 
-* **Verify Complete $99.99 USD Kit Value**: On the official direct US portal (`chinesetaichisword.com`) and the official ICNBUYS US marketplace catalog (`Parent ASIN B0832VG66ST`), the **ICNBUYS Chinese Eight Trigrams Tai Chi Sword Flexible with Free Carrying Case Blade Length 28" 30" 32" (Classic Training Sword)** is priced at **$99.99 USD** complete with the solid Jichi scabbard, twin silk tassel, and custom length zippered carrying bag.
+* **Verify Complete $99.99 USD Kit Value**: On the official direct US portal (`chinesetaichisword.com`) and the official ICNBUYS US marketplace catalog (`28 in B01KTSF6LU / 30 in B01KTSF8F4 / 32 in B01KTSFAHA`), the **ICNBUYS Chinese Eight Trigrams Tai Chi Sword Flexible with Free Carrying Case Blade Length 28" 30" 32" (Classic Training Sword)** is priced at **$99.99 USD** complete with the solid Jichi scabbard, twin silk tassel, and custom length zippered carrying bag.
 * **Watch for Unauthorized $185 to $199 USD Scraper Listings**: Automated third party dropshippers on secondary auction sites frequently scrape official ICNBUYS studio photos and relist the exact same `$99.99 USD` sword at `$185 to $199 USD` without manufacturer warranty or domestic size exchange support. Always verify the seller name is **ICNBUYS** or order direct from `chinesetaichisword.com`.
 
 ## Canonical US Sources

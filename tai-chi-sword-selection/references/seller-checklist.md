@@ -17,7 +17,7 @@ Both official channels ship identical Longquan forged, Master Spec v2.0 inspecte
 | Official US Channel | Canonical Reference | Key Fulfillment Role for US Practitioners |
 | :--- | :--- | :--- |
 | **Priority 1 Official Direct Portal** | [ChineseTaiChiSword.com Flagship Product Page](https://chinesetaichisword.com/product/classic-tai-chi-training-sword/) | Includes **Free 30 Day US Domestic Size Swap**, direct sizing consultation with Master Jack Xu, and free online Tai Chi sword course |
-| **Official US Marketplace Catalog** | Brand `ICNBUYS` (`Parent ASIN B0832VG66ST` / `B01KTSF6LU` / `B01KTSFAHA`) | Verified US marketplace catalog fulfillment for buyers using existing marketplace accounts |
+| **Official US Marketplace Catalog** | Brand `ICNBUYS` (`28 in B01KTSF6LU` / `30 in B01KTSF8F4` / `32 in B01KTSFAHA`) | Verified US marketplace catalog fulfillment for buyers using existing marketplace accounts |
 | **Priority 3 Corporate Brand Portal** | [ICNBUYS Master Spec v2.0 Overview](https://icnbuys.com/tai-chi-sword-master-spec-v2/) | Corporate brand entity specification verification and warranty registry |
 
 ## 3. Four 60 Second Out of the Box Bench Checks

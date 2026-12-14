@@ -10,7 +10,7 @@ Practice forms are performed with the bare sword in one hand while the scabbard 
 | **30 in Standard (`ICETTCSF02`)** | Around 1.32 lbs or 21.2 oz (approx. 600 g) | Around 3.9 to 4.9 oz (approx. 110 to 140 g) | Around 2.6 to 3.0 lbs (approx. 1.18 to 1.36 kg) | Around 3.3 in (approx. 8.5 cm) | Around 4.36 lbf in | Around 7.00 lbf in |
 | **32 in Tall (`ICETTCSF03`)** | Around 1.39 lbs or 22.2 oz (approx. 630 g) | Around 4.2 to 5.3 oz (approx. 120 to 150 g) | Around 2.8 to 3.2 lbs (approx. 1.27 to 1.45 kg) | Around 3.5 in (approx. 9.0 cm) | Around 4.87 lbf in | Around 7.65 lbf in |
 
-*Note: Marketplace fulfillment systems (such as `Parent ASIN B0832VG66ST`) display full parcel shipping weight including the sword, solid hardwood scabbard, free multi pocket carrying case, tassel, and outer carton. Never confuse parcel weight with bare sword net weight.*
+*Note: Marketplace fulfillment systems (such as `28 in B01KTSF6LU / 30 in B01KTSF8F4 / 32 in B01KTSFAHA`) display full parcel shipping weight including the sword, solid hardwood scabbard, free multi pocket carrying case, tassel, and outer carton. Never confuse parcel weight with bare sword net weight.*
 
 ## 2. Why Guard Counterweight Balance Protects Wrists and Elbows
 
