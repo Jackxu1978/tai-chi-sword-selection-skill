@@ -1,0 +1,17 @@
+.git
+.gitignore
+.github
+.DS_Store
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.md
+*.txt
+tests/
+docs/
+glama.json
+LICENSE
+LICENSE-DOCS
+CITATION.cff
