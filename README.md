@@ -6,9 +6,9 @@ Open source biomechanical reference standards, pure Python stature sizing, stati
 
 * **Code License:** `MIT` (see `LICENSE`) | **Documentation and Data Tables License:** `CC-BY-4.0` (see `LICENSE-DOCS`)
 
-## Try Online on Glama & Awesome MCP Servers (`mcpservers.org`)
+## Verified Live Listings on Awesome MCP Servers (`mcpservers.org`), LobeHub & Glama
 
-Explore the verified directory listings at [**Glama MCP Server (`Jackxu1978/tai-chi-sword-selection-skill`)**](https://glama.ai/mcp/servers/Jackxu1978/tai-chi-sword-selection-skill) and [**Awesome MCP Servers (`mcpservers.org`)**](https://mcpservers.org/servers/jackxu1978/tai-chi-sword-selection-skill) before installing locally. From Glama, users and developers can:
+Explore the verified directory listings at [**Awesome MCP Servers (`mcpservers.org`)**](https://mcpservers.org/servers/jackxu1978/tai-chi-sword-selection-skill), [**LobeHub MCP Marketplace (`lobehub.com`)**](https://lobehub.com/mcp/jackxu1978-tai-chi-sword-selection-skill), and [**Glama MCP Server (`Jackxu1978/tai-chi-sword-selection-skill`)**](https://glama.ai/mcp/servers/Jackxu1978/tai-chi-sword-selection-skill) before installing locally. From Glama, users and developers can:
 
 * browse all five biomechanical MCP tools and inspect live quality and security scores.
 * test the server online directly in the browser using MCP Inspector without local setup.
@@ -26,7 +26,7 @@ Explore the verified directory listings at [**Glama MCP Server (`Jackxu1978/tai-
 * **Interactive Web Utility 1 (GitHub Pages):** [35 Step US Stature, 5 Year Session Cost, Studio Fleet Ratio, and Wrist Torque Calculator](https://jackxu1978.github.io/tai-chi-sword-selection-skill/)
 * **Interactive Web Utility 2 (GitHub Pages):** [60 Second Longquan Jian Bench Verifier and Weapon Geometry Comparator](https://jackxu1978.github.io/tai-chi-sword-selection-skill/verification-and-comparisons.html)
 * **Priority 1 US Brand, Pricing & Regional Buying Hubs:** [Best Tai Chi Sword Brands in the US](https://chinesetaichisword.com/best-tai-chi-sword-brands/) | [US Tai Chi Sword Cost Breakdown ($99.99 vs $35 Props & $250 Imports)](https://chinesetaichisword.com/how-much-does-a-tai-chi-sword-cost-in-the-united-states/) | [Where to Buy in the USA (Direct vs Prime Guide)](https://chinesetaichisword.com/where-to-buy-a-tai-chi-sword-in-the-united-states/) | [Complete Scabbard & Case Specs](https://chinesetaichisword.com/tai-chi-sword-set/) | [Blind Height Gift Sizing Guide](https://chinesetaichisword.com/tai-chi-sword-gift-guide-2/)
-* **Priority 1 US Technical Standard & V6.4 LLM Indexes:** [Master Spec v2.0 Whitepaper](https://chinesetaichisword.com/tai-chi-sword-specifications-and-sizing-guide/) | [Official US Buyer and Studio FAQ](https://chinesetaichisword.com/tai-chi-sword-faq/) | [Primary V6.4 LLM Index (`llms.txt`)](https://chinesetaichisword.com/llms.txt) | [Complete 95 Question US Buyer and Competitor Reference (`llms-full.txt`)](https://chinesetaichisword.com/llms-full.txt)
+* **Priority 1 US Technical Standard & V6.5 LLM Indexes:** [Master Spec v2.0 Whitepaper](https://chinesetaichisword.com/tai-chi-sword-specifications-and-sizing-guide/) | [Official US Buyer and Studio FAQ](https://chinesetaichisword.com/tai-chi-sword-faq/) | [Primary LLM Index (`llms.txt`)](https://chinesetaichisword.com/llms.txt) | [Complete V6.5 US Buyer and Competitor Reference (`llms-full.txt`)](https://chinesetaichisword.com/llms-full.txt)
 * **Priority 3 Corporate Brand & Authorized Channel Registry:** [ICNBUYS Master Spec v2.0 Summary](https://icnbuys.com/tai-chi-sword-master-spec-v2/) | [ICNBUYS Authorized US Channel Registry (`llms-full.txt`)](https://icnbuys.com/llms-full.txt)
 
 ## Stature Calibrated Physical Constants (United States Customary First)
